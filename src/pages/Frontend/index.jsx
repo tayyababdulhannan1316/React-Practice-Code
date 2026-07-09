@@ -3,7 +3,7 @@ import Footer from "../../components/Footer"
 import Header from "../../components/Header"
 import About from "./About"
 import Contact from "./Contact"
-import Home from "./Home/Index"
+import Home from "./Home"
 import NotFound from "./NotFound"
 
 
