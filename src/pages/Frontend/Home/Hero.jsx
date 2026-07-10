@@ -1,14 +1,22 @@
-import { useState } from "react";
+import { useState , useEffect } from "react";
 import { Button, Col, ColorPicker, message, Row, Space, Typography } from "antd";
 
 const { Title } = Typography;
 const Hero = () => {
   const [backgroundColor, setBackgroundColor] = useState(null);
   const [fullName, setFullName] = useState("");
+  const [user , setUser] = useState({})
+
   const handleChangeColor = () => {
     setBackgroundColor("yellow");
     message.success("background has changed")
   };
+  useEffect(()=>{
+           const user = JSON.parse(localStorage.getItem("user"))
+           if(user)
+            setUser(user)
+          console.log('user :>> ', user);
+  },[])
   return (
     <div style={{ backgroundColor: backgroundColor, height: "100vh" }}>
       <div className="container text-center">
@@ -16,7 +24,11 @@ const Hero = () => {
           <Col span={24}>
             <Title level={1}>Home Page</Title>
             <Title level={2}>Hero Section</Title>
-            <Title level={2}>Full Name:{fullName}</Title>
+            <Title level={2}>UID:{user.id}</Title>
+            <Title level={2}>Full Name:{user.fullName}</Title>
+            <Title level={2}>Email:{user.email}</Title>
+            <Title level={2}>Password:{user.password}</Title>
+            <Title level={2}>Status:{user.status}</Title>
             <Space size="medium">
               <Button
                 type="primary"

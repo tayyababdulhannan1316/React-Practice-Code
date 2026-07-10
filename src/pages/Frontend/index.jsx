@@ -4,6 +4,7 @@ import Header from "../../components/Header"
 import About from "./About"
 import Contact from "./Contact"
 import Home from "./Home"
+import Hooks from "./Hooks"
 import NotFound from "./NotFound"
 
 
@@ -15,6 +16,7 @@ const Frontend = () => {
       <Route path="/" element={<Home />} />
       <Route path="about" element={<About />} />
       <Route path="contact" element={<Contact />} />
+      <Route path="hooks" element={<Hooks />} />
       <Route path="*" element={<NotFound />} />
       {/* <Route path = "*" element = {<main><h1>404 Not Found</h1></main>} /> */}
     </Routes>

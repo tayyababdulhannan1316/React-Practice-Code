@@ -1,5 +1,5 @@
 import { Layout, Menu, Button, Flex, Typography } from "antd";
-import { useState } from "react";
+import { useState , useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 const { Header } = Layout;
@@ -12,17 +12,28 @@ const Navbar = () => {
     { key: "/", label: <Link to="/">Home</Link>,},
     { key: "/about", label: <Link to="/about">About</Link>,},
     { key: "/contact", label: <Link to="/contact">Contact</Link>, },
+    { key: "/hooks", label: <Link to="/hooks">Hooks</Link>, },
   ];
-  const [isAuth , setIsAuth] = useState(true)
+  const [isAuth , setIsAuth] = useState(false)
+   const [user , setUser] = useState({})
+
+  useEffect(()=>{
+           const user = JSON.parse(localStorage.getItem("user"))
+           if(user){
+            setUser(user)
+          setIsAuth(true)}
+  },[])
   const handleLogout = () => {
     setIsAuth(false)
+    setUser({})
+    localStorage.removeItem("user")
   }
   //Template literal
-  const firstName = "Tayyab" , lastName = "Hannan"
-  const fullName = firstName + " " + lastName + "!"
-  const name = `${firstName} ${lastName}!`
-  console.log('fullName :>> ', fullName);
-  console.log('name :>> ', name);
+  // const firstName = "Tayyab" , lastName = "Hannan"
+  // const fullName = firstName + " " + lastName + "!"
+  // const name = `${firstName} ${lastName}!`
+  // console.log('fullName :>> ', fullName);
+  // console.log('name :>> ', name);
 
   return (
 
@@ -70,7 +81,7 @@ const Navbar = () => {
         :
         <>
            <Flex gap={10}>
-          <Link to="/auth/login">
+          <Link to="/dashboard">
             <Button type="dashed" color="green" variant="solid">Dashboard</Button>
           </Link>
             <Button type="dashed" color="blue" variant="solid" onClick={handleLogout}>Logout</Button>
