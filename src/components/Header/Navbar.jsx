@@ -1,12 +1,14 @@
 import { Layout, Menu, Button, Flex, Typography } from "antd";
 import { useState , useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useAuthContext } from "../../context/Auth";
 
 const { Header } = Layout;
 const { Title } = Typography;
 
 const Navbar = () => {
   const location = useLocation();
+  // const [isAuth , setIsAuth] = useAuthContext()
 
   const items = [
     { key: "/", label: <Link to="/">Home</Link>,},
