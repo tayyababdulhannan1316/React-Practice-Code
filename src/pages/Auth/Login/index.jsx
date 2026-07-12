@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Button, Col, Divider, Form, Input, message, Row, Typography  } from "antd";
 import { useNavigate } from "react-router-dom";
+import { useAuthContext } from "../../../context/Auth";
 
 const { Title } = Typography;
 const initialState = {email:"",password:""}
 
 const Login = () => {
+  const {setIsAuth , setUser} = useAuthContext()
   const [state , setState] = useState(initialState)
   const [isProcessing , setIsProcessing] = useState(false)
   const navigate = useNavigate()
@@ -19,6 +21,8 @@ const Login = () => {
     if(!user) {return message.error("Invalid Credentials")}
     localStorage.setItem("user", JSON.stringify(user))
     // console.log('user :>> ', user);
+    setIsAuth(true)
+    setUser(user)
     setIsProcessing(true)
     message.success("Login successful;")
     setIsProcessing(false)

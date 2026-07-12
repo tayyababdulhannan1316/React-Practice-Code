@@ -8,7 +8,9 @@ const { Title } = Typography;
 
 const Navbar = () => {
   const location = useLocation();
-  // const [isAuth , setIsAuth] = useAuthContext()
+  const {isAuth , setIsAuth , user , setUser , handleLogout} = useAuthContext()
+  // const [isAuth , setIsAuth] = useState(false)
+  //  const [user , setUser] = useState({})
 
   const items = [
     { key: "/", label: <Link to="/">Home</Link>,},
@@ -16,20 +18,18 @@ const Navbar = () => {
     { key: "/contact", label: <Link to="/contact">Contact</Link>, },
     { key: "/hooks", label: <Link to="/hooks">Hooks</Link>, },
   ];
-  const [isAuth , setIsAuth] = useState(false)
-   const [user , setUser] = useState({})
 
-  useEffect(()=>{
-           const user = JSON.parse(localStorage.getItem("user"))
-           if(user){
-            setUser(user)
-          setIsAuth(true)}
-  },[])
-  const handleLogout = () => {
-    setIsAuth(false)
-    setUser({})
-    localStorage.removeItem("user")
-  }
+  // useEffect(()=>{
+  //          const user = JSON.parse(localStorage.getItem("user"))
+  //          if(user){
+  //           setUser(user)
+  //         setIsAuth(true)}
+  // },[])
+  // const handleLogout = () => {
+  //   setIsAuth(false)
+  //   setUser({})
+  //   localStorage.removeItem("user")
+  // }
   //Template literal
   // const firstName = "Tayyab" , lastName = "Hannan"
   // const fullName = firstName + " " + lastName + "!"
@@ -83,6 +83,7 @@ const Navbar = () => {
         :
         <>
            <Flex gap={10}>
+            <span className="text-white">Welcome {user.fullName}!</span>
           <Link to="/dashboard">
             <Button type="dashed" color="green" variant="solid">Dashboard</Button>
           </Link>

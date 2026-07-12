@@ -6,9 +6,9 @@ import FAQS from './FAQS'
 const Home = () => {
   return (
     <main>
-    {/* <Hero /> */}
+    <Hero />
     {/* <Services />*/}
-    <FAQS /> 
+    {/* <FAQS />  */}
     </main>
   )
 }
